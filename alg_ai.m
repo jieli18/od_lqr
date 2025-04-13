@@ -4,6 +4,7 @@
 % jieli18@163.com
 clc,clear;
 close all;
+format long;
 % time = datestr(datetime, 'mmdd_HHMMss');
 % mkdir(time);
 results = 'results';
@@ -15,7 +16,7 @@ FontSizeTick = 18;
 FontSizeText = 16;
 
 % case number
-prob = 5;
+prob = 0;
 
 
 %% environment class
@@ -34,6 +35,11 @@ env.B = [0.0;
          0.1];
 env.C = [1.0, 1.0];
 
+env.B_hat = [env.B; zeros(env.num_state, env.num_control)];
+env.C_hat = [zeros(env.num_observation, env.num_state), -env.C];
+env.F_hat = [zeros(env.num_state, env.num_state), eye(env.num_state)];
+env.F_bar = [eye(env.num_state), -eye(env.num_state)];
+
 % weighting matrices of utility function
 env.Q = 0.25 * eye(env.num_state);
 env.R = 0.20 * eye(env.num_control);
@@ -41,7 +47,24 @@ env.zeros_Q = zeros(env.num_state, env.num_state);
 env.zeros_R = zeros(env.num_control, env.num_control);
 
 % parameters of initial states
-if prob == 1
+if prob == 0
+    env.Y11 = [2.0, 0.0;
+               0.0, 2.0];
+    env.Y12 = [0.1, 0.0;
+               0.0, 0.1];
+    env.Y22 = [1.0, 0.0;
+               0.0, 1.0];
+    env.Y = [env.Y11,  env.Y12;
+             env.Y12', env.Y22];
+    env.x_space_ctr = linspace(2.5, 6.5, 101);
+    env.y_space_ctr = linspace(2.5, 6.5, 101);
+    env.x_space_obs = linspace(-2.5, 1.5, 101);  % -2.57, 1.43 || -2.56, 1.44
+    env.y_space_obs = linspace(-0.1, 3.9, 101);  % -0.17, 3.83 || -0.16, 3.84
+    env.max_z_ctr = 180.0;
+    env.max_z_obs = 180.0;
+    env.cbar_posi_ctr = [0.30, 0.58, 0.02, 0.30];
+    env.cbar_posi_obs = [0.77, 0.28, 0.02, 0.30];
+elseif prob == 1
     env.Y11 = [0.1, 0.0;
                0.0, 0.1];
     env.Y12 = zeros(env.num_state, env.num_state);
@@ -254,4 +277,15 @@ for i = 1:num_ite
     fprintf('ite %d: nabla_K = %f, nabla_L = %f\n\n', ...
         i, norm(nabla_K), norm(nabla_L));
 end
+
+disp('ite_K = ');
+disp(ite_K);
+disp('ite_L = ');
+disp(ite_L);
+perf = get_perf(env, ite_K, ite_L);
+fprintf('perf = %f\n', perf);
+grad_obs = get_norm_grad_obs(env, ite_K, ite_L);
+fprintf('grad_obs_min = %f\n', grad_obs);
+grad_ctr = get_norm_grad_ctr(env, ite_K, ite_L);
+fprintf('grad_ctr_min = %f\n', grad_ctr);
 
