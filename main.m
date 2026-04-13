@@ -15,7 +15,7 @@ FontSizeTick = 18;
 FontSizeText = 16;
 
 % case number
-prob = 6;
+prob = 2;
 num_part = 10;
 
 
@@ -47,7 +47,7 @@ env.zeros_Q = zeros(env.num_state, env.num_state);
 env.zeros_R = zeros(env.num_control, env.num_control);
 
 % parameters of initial states
-if prob == 0
+if prob == 1
     env.Y11 = [2.0, 0.0;
                0.0, 2.0];
     env.Y12 = [0.1, 0.0;
@@ -56,153 +56,25 @@ if prob == 0
                0.0, 1.0];
     env.Y = [env.Y11,  env.Y12;
              env.Y12', env.Y22];
+    env.x_space_obs = linspace(-3.94, 0.06, 101);
+    env.y_space_obs = linspace(0.7, 4.7, 101);
     env.x_space_ctr = linspace(2.5, 6.5, 101);
     env.y_space_ctr = linspace(2.5, 6.5, 101);
-%     env.x_space_obs = linspace(-2.5, 1.5, 101);  % -2.57, 1.43 || -2.56, 1.44
-%     env.y_space_obs = linspace(-0.1, 3.9, 101);  % -0.17, 3.83 || -0.16, 3.84
-    env.x_space_obs = linspace(-3.3, 0.7, 101);
-    env.y_space_obs = linspace(0.7, 4.7, 101);
-    env.range_x_ctr = 2;
-    env.range_y_ctr = 2;
     env.range_x_obs = 2;
     env.range_y_obs = 2;
-%     env.max_z_ctr = 180.0;
-%     env.max_z_obs = 120.0;
-%     env.max_grad_obs = 300.0;
-%     env.max_grad_ctr = 200.0;
-    env.max_z_ctr = 180.0;
+    env.range_x_ctr = 2;
+    env.range_y_ctr = 2;
     env.max_z_obs = 180.0;
     env.max_grad_obs = 200.0;
+    env.max_z_ctr = 180.0;
     env.max_grad_ctr = 200.0;
-    env.min_z_ctr = 100.0;
     env.min_z_obs = 100.0;
     env.min_grad_obs = 0.0;
+    env.min_z_ctr = 100.0;
     env.min_grad_ctr = 0.0;
-%     env.cbar_posi_ctr = [0.30, 0.58, 0.02, 0.30];
-    env.cbar_posi_ctr = [0.88, 0.24, 0.02, 0.30];
-%     env.cbar_posi_obs = [0.77, 0.28, 0.02, 0.30];
     env.cbar_posi_obs = [0.88, 0.24, 0.02, 0.30];
-end
-if prob == 1
-    env.Y11 = [0.1, 0.0;
-               0.0, 0.1];
-    env.Y12 = zeros(env.num_state, env.num_state);
-    env.Y22 = [0.1, 0.0;
-               0.0, 0.1];
-    env.Y = [env.Y11,  env.Y12;
-             env.Y12', env.Y22];
-    env.x_space_ctr = linspace(2.5, 6.5, 101);
-    env.y_space_ctr = linspace(2.5, 6.5, 101);
-    env.x_space_obs = linspace(-2.5, 1.5, 101);  % -2.57, 1.43 || -2.56, 1.44
-    env.y_space_obs = linspace(-0.1, 3.9, 101);  % -0.17, 3.83 || -0.16, 3.84
-    env.range_x_ctr = (6.5 - 2.5) / 2;
-    env.range_y_ctr = (6.5 - 2.5) / 2;
-    env.range_x_obs = (1.5 + 2.5) / 2;
-    env.range_y_obs = (3.9 + 0.1) / 2;
-    env.max_z_ctr = 35.0;
-    env.max_z_obs = 8.0;
-    env.max_grad_obs = 35.0;
-    env.max_grad_ctr = 20.0;
-    env.cbar_posi_ctr = [0.30, 0.58, 0.02, 0.30];
-    env.cbar_posi_obs = [0.77, 0.28, 0.02, 0.30];
-end
-if prob == 2
-    env.Y11 = [1.0, 0.0;
-               0.0, 1.0];
-    env.Y12 = [1.0, 0.0;
-               0.0, 1.0];
-    env.Y22 = [2.0, 0.0;
-               0.0, 2.0];
-    env.Y = [env.Y11,  env.Y12;
-             env.Y12', env.Y22];
-    env.x_space_ctr = linspace(2.5, 6.5, 101);
-    env.y_space_ctr = linspace(2.5, 6.5, 101);
-    env.x_space_obs = linspace(-2.5, 1.5, 101);  % -2.57, 1.43 || -2.56, 1.44
-    env.y_space_obs = linspace(-0.1, 3.9, 101);  % -0.17, 3.83 || -0.16, 3.84
-    env.range_x_ctr = (6.5 - 2.5) / 2;
-    env.range_y_ctr = (6.5 - 2.5) / 2;
-    env.range_x_obs = (1.5 + 2.5) / 2;
-    env.range_y_obs = (3.9 + 0.1) / 2;
-    env.max_z_ctr = 200.0;
-    env.max_z_obs = 120.0;
-    env.max_grad_obs = 300.0;
-    env.max_grad_ctr = 200.0;
-    env.cbar_posi_ctr = [0.30, 0.58, 0.02, 0.30];
-    env.cbar_posi_obs = [0.77, 0.28, 0.02, 0.30];
-end
-if prob == 3
-    env.Y11 = [1.0, 0.0;
-               0.0, 1.0];
-    env.Y12 = [1.0, -0.1;
-               -0.1, 1.0];
-    env.Y22 = [2.0, 0.0;
-               0.0, 2.0];
-    env.Y = [env.Y11,  env.Y12;
-             env.Y12', env.Y22];
-    env.x_space_ctr = linspace(2.5, 6.5, 101);
-    env.y_space_ctr = linspace(2.5, 6.5, 101);
-    env.x_space_obs = linspace(-2.5, 1.5, 101);  % -2.57, 1.43 || -2.56, 1.44
-    env.y_space_obs = linspace(-0.1, 3.9, 101);  % -0.17, 3.83 || -0.16, 3.84
-    env.range_x_ctr = (6.5 - 2.5) / 2;
-    env.range_y_ctr = (6.5 - 2.5) / 2;
-    env.range_x_obs = (1.5 + 2.5) / 2;
-    env.range_y_obs = (3.9 + 0.1) / 2;
-    env.max_z_ctr = 300.0;
-    env.max_z_obs = 120.0;
-    env.max_grad_obs = 300.0;
-    env.max_grad_ctr = 200.0;
-    env.cbar_posi_ctr = [0.30, 0.58, 0.02, 0.30];
-    env.cbar_posi_obs = [0.77, 0.28, 0.02, 0.30];
-end
-if prob == 4
-    env.Y11 = [1.0, 0.0;
-               0.0, 1.0];
-    env.Y12 = [0.0, -1.0;
-               0.0, 0.0];
-    env.Y22 = [2.0, 0.0;
-               0.0, 2.0];
-    env.Y = [env.Y11,  env.Y12;
-             env.Y12', env.Y22];
-    env.x_space_ctr = linspace(2.5, 6.5, 101);
-    env.y_space_ctr = linspace(2.5, 6.5, 101);
-    env.x_space_obs = linspace(-2.5, 1.5, 101);  % -2.57, 1.43 || -2.56, 1.44
-    env.y_space_obs = linspace(-0.1, 3.9, 101);  % -0.17, 3.83 || -0.16, 3.84
-    env.range_x_ctr = (6.5 - 2.5) / 2;
-    env.range_y_ctr = (6.5 - 2.5) / 2;
-    env.range_x_obs = (1.5 + 2.5) / 2;
-    env.range_y_obs = (3.9 + 0.1) / 2;
-    env.max_z_ctr = 300.0;
-    env.max_z_obs = 120.0;
-    env.max_grad_obs = 300.0;
-    env.max_grad_ctr = 200.0;
-    env.cbar_posi_ctr = [0.30, 0.58, 0.02, 0.30];
-    env.cbar_posi_obs = [0.77, 0.28, 0.02, 0.30];
-end
-if prob == 5
-    env.Y11 = [1.0, 0.0;
-               0.0, 1.0];
-    env.Y12 = [0.0, -2.0;
-               -1.0, 0.0];
-    env.Y22 = [2.0, 0.0;
-               0.0, 2.0];
-    env.Y = [env.Y11,  env.Y12;
-             env.Y12', env.Y22];
-    env.x_space_ctr = linspace(2.5, 6.5, 101);
-    env.y_space_ctr = linspace(2.5, 6.5, 101);
-    env.x_space_obs = linspace(-2.5, 1.5, 101);  % -2.57, 1.43 || -2.56, 1.44
-    env.y_space_obs = linspace(-0.1, 3.9, 101);  % -0.17, 3.83 || -0.16, 3.84
-    env.range_x_ctr = (6.5 - 2.5) / 2;
-    env.range_y_ctr = (6.5 - 2.5) / 2;
-    env.range_x_obs = (1.5 + 2.5) / 2;
-    env.range_y_obs = (3.9 + 0.1) / 2;
-    env.max_z_ctr = 300.0;
-    env.max_z_obs = 120.0;
-    env.max_grad_obs = 300.0;
-    env.max_grad_ctr = 200.0;
-    env.cbar_posi_ctr = [0.30, 0.58, 0.02, 0.30];
-    env.cbar_posi_obs = [0.77, 0.28, 0.02, 0.30];
-end
-if prob == 6
+    env.cbar_posi_ctr = [0.88, 0.24, 0.02, 0.30];
+elseif prob == 2
     env.Y11 = [2.0, 0.0;
                0.0, 2.0];
     env.Y12 = [1.0, 0.0;
@@ -211,32 +83,26 @@ if prob == 6
                0.0, 1.0];
     env.Y = [env.Y11,  env.Y12;
              env.Y12', env.Y22];
+    env.x_space_obs = linspace(-3.94, 0.06, 101);
+    env.y_space_obs = linspace(0.7, 4.7, 101);
     env.x_space_ctr = linspace(2.5, 6.5, 101);
     env.y_space_ctr = linspace(2.5, 6.5, 101);
-%     env.x_space_obs = linspace(-2.5, 1.5, 101);  % -2.57, 1.43 || -2.56, 1.44
-%     env.y_space_obs = linspace(-0.1, 3.9, 101);  % -0.17, 3.83 || -0.16, 3.84
-    env.x_space_obs = linspace(-3.3, 0.7, 101);
-    env.y_space_obs = linspace(0.7, 4.7, 101);
-    env.range_x_ctr = 2;
-    env.range_y_ctr = 2;
     env.range_x_obs = 2;
     env.range_y_obs = 2;
-%     env.max_z_ctr = 180.0;
-%     env.max_z_obs = 120.0;
-%     env.max_grad_obs = 300.0;
-%     env.max_grad_ctr = 200.0;
-    env.max_z_ctr = 180.0;
+    env.range_x_ctr = 2;
+    env.range_y_ctr = 2;
     env.max_z_obs = 180.0;
     env.max_grad_obs = 200.0;
+    env.max_z_ctr = 180.0;
     env.max_grad_ctr = 200.0;
-    env.min_z_ctr = 100.0;
     env.min_z_obs = 100.0;
     env.min_grad_obs = 0.0;
+    env.min_z_ctr = 100.0;
     env.min_grad_ctr = 0.0;
-%     env.cbar_posi_ctr = [0.30, 0.58, 0.02, 0.30];
-    env.cbar_posi_ctr = [0.88, 0.24, 0.02, 0.30];
-%     env.cbar_posi_obs = [0.77, 0.28, 0.02, 0.30];
     env.cbar_posi_obs = [0.88, 0.24, 0.02, 0.30];
+    env.cbar_posi_ctr = [0.88, 0.24, 0.02, 0.30];
+else
+    error('error prob');
 end
 
 [optimal_S, eigen_opt_ctr, optimal_K] = dare(env.A, env.B, env.Q, env.R);
@@ -386,10 +252,10 @@ annotation('textbox', ...
 hold on;
 text(opt_x_obs, opt_y_obs, sprintf('%.4f', perf_obs_opt), 'Color', 'r', ...
     'FontName', FontName, 'FontSize', FontSizeText, ...
-    'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'left');
+    'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'right');
 text(min_x_obs, min_y_obs, sprintf('%.4f', perf_obs), 'Color', 'g', ...
     'FontName', FontName, 'FontSize', FontSizeText, ...
-    'VerticalAlignment', 'top', 'HorizontalAlignment', 'left');
+    'VerticalAlignment', 'top', 'HorizontalAlignment', 'right');
 optScatter = scatter(opt_x_obs, opt_y_obs, 'r', 'o', 'filled');
 minScatter = scatter(min_x_obs, min_y_obs, 'g', '*');
 lgd_obs = legend([optScatter, minScatter], {'optimal observer', 'minimum point'});
@@ -412,9 +278,9 @@ fig = gcf;
 fig.PaperPositionMode = 'auto';
 fig_pos = fig.PaperPosition;
 fig.PaperSize = [fig_pos(3), fig_pos(4)];
-saveas(gcf, strcat(results, '\', sprintf('case_%d_obs.png', prob)));
-% print(strcat(results, '\', sprintf('case_%d_obs.pdf', prob)),'-dpdf','-r300','-painters')
-saveas(gcf, strcat(results, '\', sprintf('case_%d_obs.pdf', prob)));
+saveas(gcf, strcat(results, '\', sprintf('perf_%d_obs.png', prob)));
+% print(strcat(results, '\', sprintf('perf_%d_obs.pdf', prob)),'-dpdf','-r300','-painters')
+saveas(gcf, strcat(results, '\', sprintf('perf_%d_obs.pdf', prob)));
 
 
 %% plot figure 2
@@ -438,10 +304,10 @@ annotation('textbox', ...
 hold on;
 text(opt_x_obs, opt_y_obs, sprintf('%.4f', grad_obs_opt), 'Color', 'r', ...
     'FontName', FontName, 'FontSize', FontSizeText, ...
-    'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'left');
+    'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'right');
 text(min_x_obs, min_y_obs, sprintf('%.4f', grad_obs_min), 'Color', 'g', ...
     'FontName', FontName, 'FontSize', FontSizeText, ...
-    'VerticalAlignment', 'top', 'HorizontalAlignment', 'left');
+    'VerticalAlignment', 'top', 'HorizontalAlignment', 'right');
 optScatter = scatter(opt_x_obs, opt_y_obs, 'r', 'o', 'filled');
 minScatter = scatter(min_x_obs, min_y_obs, 'g', '*');
 lgd_obs = legend([optScatter, minScatter], {'optimal observer', 'minimum point'});
@@ -516,8 +382,8 @@ fig = gcf;
 fig.PaperPositionMode = 'auto';
 fig_pos = fig.PaperPosition;
 fig.PaperSize = [fig_pos(3), fig_pos(4)];
-saveas(gcf, strcat(results, '\', sprintf('case_%d_ctr.png', prob)));
-saveas(gcf, strcat(results, '\', sprintf('case_%d_ctr.pdf', prob)));
+saveas(gcf, strcat(results, '\', sprintf('perf_%d_ctr.png', prob)));
+saveas(gcf, strcat(results, '\', sprintf('perf_%d_ctr.pdf', prob)));
 
 
 %% plot figure 4

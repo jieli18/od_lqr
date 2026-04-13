@@ -16,7 +16,7 @@ FontSizeTick = 18;
 FontSizeText = 16;
 
 % case number
-prob = 1;
+prob = 6;
 
 
 %% environment class
