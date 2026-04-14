@@ -228,7 +228,7 @@ for part = 2:num_part
     min_y_ctr = fine_data_y_ctr(minRow, minCol);
     grad_ctr_min = get_norm_grad_ctr(env, [min_x_ctr, min_y_ctr], optimal_L);
     fprintf('fine: perf_ctr = %f, grad_ctr_min = %f\n', perf_ctr, grad_ctr_min);
-end
+end 
 
 
 %% plot figure 1
